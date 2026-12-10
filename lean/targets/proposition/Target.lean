@@ -21,8 +21,9 @@ private theorem partialTraceRight_smul {A B : Type*} [Fintype B]
     (z : ℂ) (X : Matrix (A × B) (A × B) ℂ) :
     LiJiangPolarPair.partialTraceRight (z • X) =
       z • LiJiangPolarPair.partialTraceRight X := by
-  ext a c
-  simp [LiJiangPolarPair.partialTraceRight, Finset.smul_sum]
+  refine Matrix.ext fun a c => ?_
+  change (∑ b : B, z * X (a, b) (c, b)) = z * (∑ b : B, X (a, b) (c, b))
+  exact (Finset.mul_sum _ _ _).symm
 
 noncomputable def LiJiangPolarPair.discardMemory {d r : ℕ} :
     LiJiangPolarPair.MatrixMap (Fin d × Fin r) (Fin d) ℂ where
@@ -145,7 +146,8 @@ noncomputable def LiJiangPolarPair.sourcePolar (d : ℕ) (p : ℝ) (chi : Fin d 
     Matrix (Fin d × Fin d) (Fin d) ℂ :=
   let C := LiJiangPolarPair.sourceC d p chi
   C * (CStarMatrix.ofMatrix.symm
-    (CFC.sqrt (CStarMatrix.ofMatrix (C.conjTranspose * C))))⁻¹
+    (CFC.sqrt (A := CStarMatrix (Fin d) (Fin d) ℂ)
+      (CStarMatrix.ofMatrix (C.conjTranspose * C))))⁻¹
 
 /-- The linear matrix action of a completely positive map. -/
 noncomputable def LiJiangPolarPair.matrixAction {a b : Type*} [Fintype a] [DecidableEq a]

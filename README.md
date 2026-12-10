@@ -69,6 +69,28 @@ F_e(\tau,\Phi)=
  (|\psi_\tau\rangle\langle\psi_\tau|)|\psi_\tau\rangle.
 $$
 
+## Source attribution
+
+Authors: Bikun Li, Liang Jiang
+
+Location: Supplement §S3, p. 17, final paragraph after Eq. (S64). The encoder is defined on p. 16 in Eq. (S60), the admissible class on p. 3 in Eq. (13), and the noise on p. 4 in Eqs. (18)–(23).
+
+Li and Jiang establish the optimal quadratic coefficient in Corollary S1 and Eqs. (S63)–(S64). TrureTuring’s fixed Lean declaration refutes the finite-noise claim by exhibiting an isometric rank-one competitor at d = 2 and p = 9/13 with the same decoder and strictly greater fidelity.
+
+Previous manuscript commit: `ad68f050478917323332c6119182add35f12f2af`
+
+## 中文题面
+
+对每个整数 $d\ge 2$、每个实数 $0<p<1$ 和每个单位向量 $\chi\in H_S$，在固定噪声 $\mathcal{N}_p$ 下，Li 与 Jiang 构造的极分解编码器 $\mathcal{C}_{V_p(\chi)}$ 与偏迹解码器 $\operatorname{tr}_S$ 是否恰好达到最优纠缠保真度？
+
+等价地，任意完全正且迹不增的编码器与解码器对 $(\mathcal{C},\mathcal{D})$，只要 $\operatorname{rank}J(\mathcal{C})\le 1$，是否都满足
+
+$$
+F_e(\tau,\mathcal{D}\circ\mathcal{N}_p\circ\mathcal{C})
+\;\le\;
+F_e(\tau,\operatorname{tr}_S\circ\mathcal{N}_p\circ\mathcal{C}_{V_p(\chi)})\;?
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
