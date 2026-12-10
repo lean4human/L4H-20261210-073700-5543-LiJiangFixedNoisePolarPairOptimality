@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source allows p = 0 in its family and asks the question at positive p. The family excludes p = 1.",
+      "clause": "parameters",
+      "conclusion": "For each such tuple the proposition compares competitors with the polar pair built using that same tuple.",
+      "definitions": "The equation summing Complex.normSq over Fin d is the squared Hilbert norm of the auxiliary vector.",
+      "dependencies": "Page 4 sets d_L and the noise range. The line before Eq. (S60) requires a normalized auxiliary state.",
+      "hypotheses": "The implications impose d ≥ 2, both strict inequalities on p, and squared norm equal to one.",
+      "nonvacuity": "At every admissible dimension the first coordinate basis vector has squared norm one, and p = 1/2 lies in the interval.",
+      "quantifiers": "Lean binds every natural d and real p, followed by every chi in the complex coordinate space Fin d → ℂ.",
+      "scope_and_credit": "The scope is the positive-noise part of the Li–Jiang two-register example, as asked after Eq. (S64).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since d ≥ 2, the index set is inhabited and √d is positive, so the displayed vector normalization is well defined.",
+      "clause": "registers-and-input",
+      "conclusion": "The code-space projector in Q_p and the logical-reference input of the fidelity use the same coordinate formula.",
+      "definitions": "The vector has coefficient 1/√d on equal indices and zero elsewhere. The vecMulVec with its conjugate gives the rank-one projector.",
+      "dependencies": "Target.lean uses Fin d × Fin d for the code matrices and Fin d for the logical matrices in the target binders.",
+      "hypotheses": "Finite bases, equal factor dimensions, and the choice tau = I_L/d give the normalized canonical purification.",
+      "nonvacuity": "There are d equal-index coordinates, each with squared magnitude 1/d, so the vector has unit norm and its projector has trace one.",
+      "quantifiers": "For each admissible d, both physical factors and the logical or reference factor have d complex coordinates.",
+      "scope_and_credit": "Page 4 specifies the maximally mixed input and its code-space vector. Page 2 supplies the reference-copy convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero encoder is allowed by the rank-zero boundary. The decoder is allowed every Choi rank compatible with its dimensions.",
+      "clause": "feasible-class",
+      "conclusion": "The inequality must hold for every competitor in the joint rank-one optimization class in Eq. (13).",
+      "definitions": "TraceNonincreasing compares real traces on each positive semidefinite input. inputFirstChoi reindexes the output-first matrix by swapping the two factors.",
+      "dependencies": "The frozen target uses Mathlib CompletelyPositiveMap, the matrix trace on PSD inputs, and the rank of the reindexed Choi matrix.",
+      "hypotheses": "Both trace-nonincreasing constraints are present. The only rank constraint is encoder Choi rank at most one.",
+      "nonvacuity": "An isometric logical embedding with the right partial trace gives an admissible encoder and decoder within these dimensions.",
+      "quantifiers": "C and D range independently over all completely positive maps with the specified source and destination matrix spaces.",
+      "scope_and_credit": "Eq. (13) optimizes over CPTNI pairs. The source’s Setting defines the input-first Choi convention and the encoder rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Throughout the open p interval, lambda5 is positive and d²−1 is positive, so the square root in Q_p has its stated positive factors.",
+      "clause": "noise-coefficients",
+      "conclusion": "These coefficients have the indices and denominators used in the paper’s Q_p, E_ij and noise expression.",
+      "definitions": "The expressions for lambda1, lambda4 and lambda5 follow p. 4. lambda2 uses d² times lambda1 minus one, and lambda3 squares one minus lambda1.",
+      "dependencies": "The coefficients on p. 4 preceding Eq. (18) are represented with Lean real arithmetic and d coerced from ℕ.",
+      "hypotheses": "From d ≥ 2 and 0 < p < 1, the factors d² and d²−2 are positive and lambda4 is positive.",
+      "nonvacuity": "The coefficients are finite at every admissible tuple, including d = 2 and the interior noise levels.",
+      "quantifiers": "All five real coefficients are defined for the same d and p as the source family.",
+      "scope_and_credit": "The formulas belong to Li and Jiang’s particular noise family and specialize their notation d_L to d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 both eigenspaces used by Q_p are present. At every p in the open interval both eigenvalues are positive.",
+      "clause": "noise-operators",
+      "conclusion": "sourceE is the basis-vector outer product with the entangled bra minus √lambda5 times the adjoint of B_ij, all divided by √lambda4.",
+      "definitions": "sourceQ scales the orthogonal complement and rank-one projector by the displayed roots. sourceD contracts the second factor and sourceB multiplies Q_p D_i† D_j.",
+      "dependencies": "Eq. (18) defines Q_p. The operators following Eq. (19) give D_j and B_ij, using C_i = Q_p D_i†. Eq. (22) gives E_ij.",
+      "hypotheses": "The normalized projector and positive lambda4 give the spectral terms of Q_p and the denominator of E_ij.",
+      "nonvacuity": "The product basis gives d² choices of the pair of indices for the family of E operators.",
+      "quantifiers": "Q_p uses each admissible d,p. The bra and the operators B_ij and E_ij range over logical and auxiliary basis indices i,j.",
+      "scope_and_credit": "The construction keeps the paper’s index order and adjoint and uses P as notation for its code-space projector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The action is defined on arbitrary matrices, including zero and nonpositive inputs, as specified by the linear channel formula.",
+      "clause": "noise-action-and-decoder",
+      "conclusion": "sourceNoise implements Eq. (23) in its matrix action, and discardMemory maps the code space back to the logical factor.",
+      "definitions": "The three summands use the full trace times I_C, the right partial trace of Q_p X Q_p tensored with I_S, and the sum E_ij X E_ij†.",
+      "dependencies": "The frozen trace sum is defined in Target.lean at lines 8–11 and bundled as discardMemory at lines 27–31.",
+      "hypotheses": "The same fixed noise and code dimensions apply to both sides of the comparison. The standalone decoder uses the right partial trace.",
+      "nonvacuity": "The right partial trace exists in every admissible product space, with the matrix entry obtained by summing over the auxiliary index.",
+      "quantifiers": "The noise action is a complex linear map on every code-space matrix, with each of the two Kraus indices ranging over Fin d.",
+      "scope_and_credit": "Eq. (23) specifies the action of the Li–Jiang noise map and Eq. (19) fixes which register their decoder traces out.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The given open interval keeps both noise eigenvalues of Q_p positive, so the inverse in Eq. (S60) is well defined there.",
+      "clause": "polar-encoder",
+      "conclusion": "The resulting isometry gives the reference encoder by the single-Kraus action V_p X V_p† as encoded in the conclusion.",
+      "definitions": "sourceC multiplies Q_p by the column embedding I_L ⊗ |chi⟩. sourcePolar right-multiplies by the inverse of CFC.sqrt of C†C.",
+      "dependencies": "Eq. (S60) fixes the order of multiplication and the positive root. Target.lean uses CStarMatrix, CFC.sqrt and the matrix inverse.",
+      "hypotheses": "A unit chi gives an injective column embedding and Q_p is positive definite, so the Gram matrix is positive definite.",
+      "nonvacuity": "The inverse positive Gram square root makes V_p† V_p the logical identity, producing a feasible isometric encoder.",
+      "quantifiers": "The polar encoder is constructed for every unit chi and each admissible dimension and positive noise value.",
+      "scope_and_credit": "This is the explicit reference encoder of Supplement §S3 for normalized chi. The source proves its quadratic asymptotic performance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace-nonincreasing competitors may have output trace zero. The overlap remains defined because it uses no division by that trace.",
+      "clause": "fidelity",
+      "conclusion": "The real number compared by Lean equals Eq. (1) for the composite tested on the maximally mixed logical input.",
+      "definitions": "Lean takes the real part of the canonical-purification overlap. The factor swap fixes the vector and conjugates Phi ⊗ id to id ⊗ Phi.",
+      "dependencies": "The frozen tensorMap is the tensor product of linear matrix maps, reindexed to the product bases. dotProduct evaluates the overlap.",
+      "hypotheses": "For an admissible composite the post-map matrix is positive and the overlap is real. The comparison uses it before any output-trace normalization.",
+      "nonvacuity": "The input purification has unit norm and both composites give well-defined square matrices on the reference and logical factors.",
+      "quantifiers": "The fidelity is evaluated on each composite logical-to-logical map at the one fixed state tau = I_L/d.",
+      "scope_and_credit": "Eq. (1) is the fidelity from the source Setting. The application here is to the particular input and noise of the high-rank example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, including the reference pair itself. A strict competitor improvement at an admissible tuple refutes the universal bound.",
+      "clause": "dominance",
+      "conclusion": "The competitor fidelity is bounded above by the polar pair fidelity, which is the positive proposition expressing exact optimality.",
+      "definitions": "The left composite is decoder after noise after competitor encoder. The right composite uses the same noise, right partial trace and the polar isometry.",
+      "dependencies": "The final sentence after Eq. (S64) supplies the question. Eq. (13) and the definitions in the earlier clauses fix both sides.",
+      "hypotheses": "The implication uses the full Eq. (13) class and the source’s feasible polar reference pair, with a common input tau and a common p.",
+      "nonvacuity": "The source establishes feasibility of the reference isometry with the partial trace, so its score can be compared to the rank-one optimum.",
+      "quantifiers": "The parameter, unit auxiliary vector, and all admissible competitors remain universally quantified when forming the inequality.",
+      "scope_and_credit": "Li and Jiang pose exact optimality and prove the quadratic coefficient. TrureTuring’s later refutation addresses the full frozen inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e11aaf4436be38193343f8549b0fff7c28095d4357925ab032c7c9609cf86c74",
+  "repository": "lean4human/L4H-20261210-073700-5543-LiJiangFixedNoisePolarPairOptimality",
+  "reviewer_operation": "site-review-MIviXknaKNHmEIyBlT_hLk2W7ol9n0dzYxwiHbKkTqY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The preceding sentence and the final sentence after Eq. (S64) identify the pair and the exact fixed-noise question. The audit accounts for the parameter and state domains, the full Eq. (13) feasible set, the coefficients and action in Eqs. (18)–(23), the isometry in Eq. (S60), the Eq. (1) functional, and the order of the resulting inequality. Corollary S1 supplies the quadratic asymptotic and the adjoining sentence leaves the closed form of the finite-noise optimum open. The later pinned refutation has its own attribution.",
+  "source_digest": "c411d7e7d8fb0954bb62354a7a2b97694b4fa60e466c9bac67c472865160542d",
+  "target_id": "proposition"
+}
