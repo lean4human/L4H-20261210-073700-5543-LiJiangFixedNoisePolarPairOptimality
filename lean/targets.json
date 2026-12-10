@@ -24,6 +24,30 @@
           "value": "论文证明这对编码器与解码器在噪声趋零时达到最优二次项系数。固定噪声下的精确最优性询问同一构造能否达到有限噪声下的秩一最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "The source example is defined for 0 ≤ p < 1 and the question fixes positive p. Thus p = 0 and p = 1 lie outside the target. The rank-at-most-one class includes the zero encoder and leaves the decoder rank unrestricted.",
+        "correspondence": {
+          "conclusion": "Every admissible composite fidelity is at most the fidelity of the stated polar encoder and right partial-trace decoder under the same fixed noise and maximally mixed input.",
+          "correspondence": "The finite complex bases are Fin d and Fin d × Fin d. Lean takes the real part of the overlap. Its tensor convention applies the logical map on the first factor, and simultaneous factor exchange fixes the maximally entangled vector and gives the paper’s convention.",
+          "definitions": "Eqs. (18)–(23) specify the noise and right partial trace. Eq. (S60) specifies an inverse positive Gram square root. Eq. (1) specifies the unnormalized canonical-purification overlap at the input tau = I_L/d for this family.",
+          "hypotheses": "The comparison ranges over natural d at least two, real p strictly between zero and one, unit complex auxiliary vectors, and both completely positive trace-nonincreasing maps with Choi rank bounded by one for the encoder.",
+          "reviewer": "site-review-MIviXknaKNHmEIyBlT_hLk2W7ol9n0dzYxwiHbKkTqY",
+          "scope": "The proposition models exact dominance of the named pair in the rank-one class for the specified noise family. The neighboring finite-noise optimum-value question and the quadratic asymptotic result have separate source coordinates.",
+          "source_statement": "The final sentence after Eq. (S64), Supplement §S3 p. 17, asks whether the pair in the preceding sentence is exactly optimal at fixed positive p. Eq. (13) specifies the optimization class and Eq. (S60) specifies the encoder."
+        },
+        "dependencies": "The frozen target imports Mathlib and gives its matrix definitions explicitly. The later TrureTuring result is pinned separately for the proof submission. The service handles target elaboration and the topic repository CI handles proof verification.",
+        "domains": "The encoder goes from logical matrix operators to code matrix operators, and the decoder goes back. The code register is the product of two d-dimensional complex registers. The right register is traced out.",
+        "evidence": {
+          "audit_sha256": "844d75d6b36260a14c87b64c2d85f3b3e8ba30635f550bb2cca556dae23bbd23",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e11aaf4436be38193343f8549b0fff7c28095d4357925ab032c7c9609cf86c74"
+        },
+        "nonvacuity": "A unit auxiliary basis vector exists for every admissible dimension. Q_p is positive definite in the stated range, so the polar encoder is isometric and feasible with the trace-preserving partial-trace decoder.",
+        "preparer": "site-publication-ad68f050478917323332c6119182add35f12f2af",
+        "reviewer": "site-review-MIviXknaKNHmEIyBlT_hLk2W7ol9n0dzYxwiHbKkTqY",
+        "source_sha256": "c411d7e7d8fb0954bb62354a7a2b97694b4fa60e466c9bac67c472865160542d",
+        "target_digest": "0c55a9dfd660e6ec303770228d972b0aafba3c65ebc3c6f6666a1bb2e0bd1357"
+      },
       "source": {
         "authors": [
           "Bikun Li",
@@ -35,7 +59,7 @@
         "revision": "ad68f050478917323332c6119182add35f12f2af",
         "sha256": "c411d7e7d8fb0954bb62354a7a2b97694b4fa60e466c9bac67c472865160542d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c55a9dfd660e6ec303770228d972b0aafba3c65ebc3c6f6666a1bb2e0bd1357"
     }
   }
