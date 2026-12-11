@@ -24,6 +24,30 @@
           "value": "论文证明这对编码器与解码器在噪声趋零时达到最优二次项系数。固定噪声下的精确最优性询问同一构造能否达到有限噪声下的秩一最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "The source example is defined for 0 ≤ p < 1 and the question fixes positive p. Thus p = 0 and p = 1 lie outside the target. The rank-at-most-one class includes the zero encoder and leaves the decoder rank unrestricted.",
+        "correspondence": {
+          "conclusion": "Every admissible composite fidelity is at most the fidelity of the stated polar encoder and right partial-trace decoder under the same fixed noise and maximally mixed input.",
+          "correspondence": "The finite complex bases are Fin d and Fin d × Fin d. Lean takes the real part of the overlap. Its tensor convention applies the logical map on the first factor, and simultaneous factor exchange fixes the maximally entangled vector and gives the paper’s convention.",
+          "definitions": "Eqs. (18)–(23) specify the noise and right partial trace. Eq. (S60) specifies an inverse positive Gram square root. Eq. (1) specifies the unnormalized canonical-purification overlap at the input tau = I_L/d for this family.",
+          "hypotheses": "The comparison ranges over natural d at least two, real p strictly between zero and one, unit complex auxiliary vectors, and both completely positive trace-nonincreasing maps with Choi rank bounded by one for the encoder.",
+          "reviewer": "site-review--9bRlMDoNL9ptjOqL8pmabUjiFeoX0SdaTMb2bgWFGI",
+          "scope": "The proposition models exact dominance of the named pair in the rank-one class for the specified noise family. The preceding sentence on p. 17 leaves the finite-noise optimum value and its higher-order corrections open. Corollary S1 and Eqs. (S63)–(S64) establish the quadratic asymptotic coefficient.",
+          "source_statement": "The final sentence after Eq. (S64), Supplement §S3 p. 17, asks whether the pair in the preceding sentence is exactly optimal at fixed positive p. Eq. (13) specifies the optimization class and Eq. (S60) specifies the encoder."
+        },
+        "dependencies": "Revision 5 is frozen at source commit 6a87153b92dc89422ff921a119ca020485483950. The target imports Mathlib. Its right partial trace uses an entrywise proof of scalar linearity, and the polar definition spells out the logical CStarMatrix type in CFC.sqrt. The pinned TrureTuring theorem is the separate proof submission reference. Lean elaboration and proof verification are delegated to the topic repository CI.",
+        "domains": "The encoder goes from logical matrix operators to code matrix operators, and the decoder goes back. The code register is the product of two d-dimensional complex registers. The right register is traced out.",
+        "evidence": {
+          "audit_sha256": "ded956a32502a32ba881dc2a391cbfb70a76315861302c2e239f8ea76ed8b830",
+          "owner_pull_request": 2,
+          "proposal_sha256": "542805d20d6a4f13a94237aba7c323e8b67caeb85ec88d1a57e1d01d00e45fd6"
+        },
+        "nonvacuity": "A unit auxiliary basis vector exists for every admissible dimension. Q_p is positive definite in the stated range, so the polar encoder is isometric and feasible with the trace-preserving partial-trace decoder.",
+        "preparer": "site-publication-6a87153b92dc89422ff921a119ca020485483950",
+        "reviewer": "site-review--9bRlMDoNL9ptjOqL8pmabUjiFeoX0SdaTMb2bgWFGI",
+        "source_sha256": "0e88094833327e85f6215b3bfe31c2d515f472d230aa18e8fca2a73dc9168117",
+        "target_digest": "fb027fcec2233f6d4b701102451b5e03cd71acab7d4117deeffd7e31053aadf4"
+      },
       "source": {
         "authors": [
           "Bikun Li",
@@ -35,7 +59,7 @@
         "revision": "6a87153b92dc89422ff921a119ca020485483950",
         "sha256": "0e88094833327e85f6215b3bfe31c2d515f472d230aa18e8fca2a73dc9168117"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb027fcec2233f6d4b701102451b5e03cd71acab7d4117deeffd7e31053aadf4"
     }
   }
