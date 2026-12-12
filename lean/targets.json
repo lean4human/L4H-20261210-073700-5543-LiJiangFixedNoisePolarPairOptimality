@@ -24,6 +24,30 @@
           "value": "论文证明这对编码器与解码器在噪声趋零时达到最优二次项系数。固定噪声下的精确最优性询问同一构造能否达到有限噪声下的秩一最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "The family defines the noise at zero and excludes one. The open question asks about strictly positive noise. At most one includes rank zero, and both sides of the fidelity can coincide.",
+        "correspondence": {
+          "conclusion": "The polar encoder and right partial-trace decoder achieve a fidelity at least as high as every admissible competitor at the same fixed noise and maximally mixed logical input.",
+          "correspondence": "Lean realizes the operators on finite complex matrices. Its fidelity applies the map on the first factor. Simultaneous factor exchange fixes the maximally entangled vector and identifies that overlap with the source second-factor convention.",
+          "definitions": "The two finite registers have the same complex dimension. The particular noise and auxiliary partial trace come from Equations (18)–(23), the polar encoder from Equation (S60), and the purification overlap from Equation (1).",
+          "hypotheses": "The dimension is at least two, the noise is an interior real parameter, the auxiliary vector is normalized, and both maps are completely positive and trace-nonincreasing with only the encoder subject to the Choi rank bound.",
+          "reviewer": "site-review-o9vKD9ttTjA4bxd029fcdGet-gZY3r6kDGc0sfxHvVk",
+          "scope": "The frozen proposition resolves the yes-or-no question about the named pair. The preceding sentence independently leaves the higher-order terms and a closed form for the finite-noise optimum value undetermined.",
+          "source_statement": "The last sentence after Equation (S64) on page 17 asks about exact optimality of the pair in the preceding sentence. The rank-restricted admissible class is the one in Equation (13)."
+        },
+        "dependencies": "The revision eight target imports Mathlib. The polar definition supplies a local nonempty witness for the logical index type whenever the dimension is positive. The fixed upstream refutation is a separate proof reference. Elaboration and proof verification are performed by the topic repository CI.",
+        "domains": "The logical and auxiliary registers have the same finite dimension. The encoder maps logical matrices to code matrices. The decoder maps back to the logical factor.",
+        "evidence": {
+          "audit_sha256": "f4eaed3b558edc2dacdfe2fd7686e3a11201a0dfef758d332d367ccf31918a07",
+          "owner_pull_request": 3,
+          "proposal_sha256": "f50ac50e4e8fae14e107712f86d882afc8c13bcb5fb669208127b703ca06696f"
+        },
+        "nonvacuity": "There are unit auxiliary vectors in every admissible dimension. The positive definite noise matrix and the unit tensor embedding make the polar encoder isometric, so the reference pair is feasible.",
+        "preparer": "site-publication-e86f17b3d716e0bfef1d27be73070e2502c77b2c",
+        "reviewer": "site-review-o9vKD9ttTjA4bxd029fcdGet-gZY3r6kDGc0sfxHvVk",
+        "source_sha256": "583276bd321791a2177d13a58cd376563d91d52399412c93576e90f67a5af3c0",
+        "target_digest": "ff89bc2e1f953e3d8fbfe87301bc38b6b3bd1a2cba7fefc226b056e1ab824e65"
+      },
       "source": {
         "authors": [
           "Bikun Li",
@@ -35,7 +59,7 @@
         "revision": "e86f17b3d716e0bfef1d27be73070e2502c77b2c",
         "sha256": "583276bd321791a2177d13a58cd376563d91d52399412c93576e90f67a5af3c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff89bc2e1f953e3d8fbfe87301bc38b6b3bd1a2cba7fefc226b056e1ab824e65"
     }
   }
