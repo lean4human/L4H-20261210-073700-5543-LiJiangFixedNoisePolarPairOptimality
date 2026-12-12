@@ -24,6 +24,30 @@
           "value": "论文证明这对编码器与解码器在噪声趋零时达到最优二次项系数。固定噪声下的精确最优性询问同一构造能否达到有限噪声下的秩一最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "The problem uses the open noise interval between zero and one. Rank zero is allowed by the source rank bound and the dominance inequality permits equality.",
+        "correspondence": {
+          "conclusion": "The polar encoder and right partial-trace decoder must achieve fidelity at least as high as every admissible competitor at the same noise and the same maximally mixed logical input.",
+          "correspondence": "The Lean target represents the operators as finite complex matrices. Exchanging the equal factors of the normalized purification identifies the first-factor action in Lean with the source’s second-factor action. The positive Gram root on ordinary matrices yields the source polar factor.",
+          "definitions": "The logical and auxiliary registers are equal-dimensional complex spaces. The fixed channel and right partial trace follow Equations Eighteen through Twenty-Three. The polar factor follows Equation Sixty of the supplement and the fidelity follows Equation One.",
+          "hypotheses": "Every logical dimension of at least two, real noise parameter strictly between zero and one, and unit auxiliary vector is included. Both competing maps are completely positive and trace-nonincreasing. The Choi rank bound constrains only the encoder.",
+          "reviewer": "site-review-ldME_CdVhpXwAhYxX5VyBuRmwvU3SmiglbzIyrMTIns",
+          "scope": "The target is the question about exact optimality of the named pair. The preceding sentence separately leaves the exact rank-one optimum and its higher-order corrections undetermined.",
+          "source_statement": "Bikun Li and Liang Jiang ask about exact optimality of the named pair on page seventeen of the supplement, in the final sentence of the paragraph after Equation Sixty-Four. Equation Thirteen gives the feasible class."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses its continuous functional calculus on ordinary complex matrices for the Gram square root. Trureturing supplies the later counterexample. The topic repository CI checks elaboration and the proof submission.",
+        "domains": "A logical matrix has a finite logical basis and a code matrix has the product of the logical and auxiliary bases. Encoder and decoder actions reverse those roles.",
+        "evidence": {
+          "audit_sha256": "0bb1c11469fd6d115f6085fb60ce2c2affd69ea787b2e6361b82f87e2f14609d",
+          "owner_pull_request": 4,
+          "proposal_sha256": "9a8d2f39943deb73bfb3c4840671c35b95e751086fb446c0580859b5714bcbf2"
+        },
+        "nonvacuity": "Every allowed dimension admits a unit auxiliary vector. The positive definite Q and tensor embedding give a full-column-rank map, whose polar factor is an isometry. The right partial trace is trace preserving.",
+        "preparer": "site-publication-28f38110754e807d532deda518f963a8d7528cfa",
+        "reviewer": "site-review-ldME_CdVhpXwAhYxX5VyBuRmwvU3SmiglbzIyrMTIns",
+        "source_sha256": "025d24d43f617abad7afa280f3bb8ba21e6d38514264deca973e508f7813f264",
+        "target_digest": "c636d911474ffb0c9e58935145489711efc8d49d81e9d02a2bfda330ebe07ed2"
+      },
       "source": {
         "authors": [
           "Bikun Li",
@@ -35,7 +59,7 @@
         "revision": "28f38110754e807d532deda518f963a8d7528cfa",
         "sha256": "025d24d43f617abad7afa280f3bb8ba21e6d38514264deca973e508f7813f264"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c636d911474ffb0c9e58935145489711efc8d49d81e9d02a2bfda330ebe07ed2"
     }
   }
