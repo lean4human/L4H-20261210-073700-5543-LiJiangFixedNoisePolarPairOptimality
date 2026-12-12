@@ -144,10 +144,14 @@ noncomputable def LiJiangPolarPair.sourceC (d : ℕ) (p : ℝ) (chi : Fin d → 
 /-- The polar encoder from Eq. (S60), using the inverse of the positive Gram square root. -/
 noncomputable def LiJiangPolarPair.sourcePolar (d : ℕ) (p : ℝ) (chi : Fin d → ℂ) :
     Matrix (Fin d × Fin d) (Fin d) ℂ :=
-  let C := LiJiangPolarPair.sourceC d p chi
-  C * (CStarMatrix.ofMatrix.symm
-    (CFC.sqrt (A := CStarMatrix (Fin d) (Fin d) ℂ)
-      (CStarMatrix.ofMatrix (C.conjTranspose * C))))⁻¹
+  if hd : 0 < d then
+    letI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    let C := LiJiangPolarPair.sourceC d p chi
+    C * (CStarMatrix.ofMatrix.symm
+      (CFC.sqrt (A := CStarMatrix (Fin d) (Fin d) ℂ)
+        (CStarMatrix.ofMatrix (C.conjTranspose * C))))⁻¹
+  else
+    0
 
 /-- The linear matrix action of a completely positive map. -/
 noncomputable def LiJiangPolarPair.matrixAction {a b : Type*} [Fintype a] [DecidableEq a]

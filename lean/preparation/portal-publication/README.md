@@ -85,7 +85,7 @@ Location: Supplement §S3, p. 17, final paragraph after Eq. (S64). The encoder i
 
 Li and Jiang establish the optimal quadratic coefficient in Corollary S1 and Eqs. (S63)–(S64). TrureTuring’s fixed Lean declaration refutes the finite-noise claim by exhibiting an isometric rank-one competitor at d = 2 and p = 9/13 with the same decoder and strictly greater fidelity.
 
-Previous manuscript commit: `ad68f050478917323332c6119182add35f12f2af`
+Previous manuscript commit: `6a87153b92dc89422ff921a119ca020485483950`
 
 ## 中文题面
 
